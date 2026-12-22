@@ -7,14 +7,6 @@ package:
 source:
   url: https://github.com/Multicorewareinc/x265/archive/refs/tags/{{ version }}.tar.gz
   sha256: 735c08d435ae94755d1d78da54ba3b42224c33d309b82083f2c634afd36dc10d
-  patches:
-    # x265 3.5 predates CMake 4, which dropped <3.5 compatibility and OLD
-    # behaviour for CMP0025/CMP0054. Still unfixed upstream as of x265 4.1.
-    - patches/0001-Fix-the-build-with-CMake-4.patch
-    # GCC >=13 no longer includes <cstdint> transitively
-    - patches/0002-json11-include-cstdint-for-uint8_t.patch
-    # Duplicate asm rules let a target link a half-assembled object
-    - patches/0003-Assemble-asm-objects-once-before-linking.patch
 
 build:
   number: 0
